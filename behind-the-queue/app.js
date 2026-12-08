@@ -17,6 +17,7 @@
       jobId: null, customJD: "", customTitle: "",
       knock: {},
       resume: { text: "", source: "", fileName: "", meta: {} },
+      cover: { text: "", source: "", fileName: "" },
       tmpl: { photo: null, columns: null, graphics: null, template: null },
       packet: { resumeName: "", coverName: "", hasCover: null, resumeSlot: "", coverSlot: "", fieldTitle: "", fieldDuties: "", days: 2 },
       scan: { seconds: 8 },
@@ -161,6 +162,53 @@
     var req = run(job.required), pref = run(job.preferred);
     var rh = req.filter(function (k) { return k.hit; }).length, ph = pref.filter(function (k) { return k.hit; }).length;
     return { req: req, pref: pref, reqRatio: req.length ? rh / req.length : 0, prefRatio: pref.length ? ph / pref.length : 0, reqHits: rh, prefHits: ph };
+  }
+
+  /* ---------------- Cover letter analysis ---------------- */
+  function coverAnalyze(job) {
+    var t = S.cover.text || "";
+    if (!t.trim()) return null;
+    var c = {};
+    var words = t.match(/\b[\w'’]+\b/g) || [];
+    c.words = words.length;
+    c.paras = t.split(/\n\s*\n/).filter(function (x) { return x.trim().length > 40; }).length;
+    var low = t.toLowerCase();
+    c.company = !!(job && !job.custom && low.indexOf(job.company.toLowerCase()) >= 0);
+    c.companyKnown = !!(job && !job.custom);
+    var titleWords = job ? job.title.toLowerCase() : "";
+    c.role = !!(job && (job.custom ? (S.customTitle && low.indexOf(S.customTitle.toLowerCase()) >= 0) : low.indexOf(titleWords) >= 0));
+    c.whom = /to whom it may concern/i.test(t);
+    c.greeting = /^\s*(dear|hello|hi|good (morning|afternoon))\b/im.test(t);
+    var firstSentence = (t.replace(/^[^\n]*\n+/, "").match(/[^.!?]+[.!?]/) || [""])[0];
+    c.genericOpen = /i am writing to|i'?m writing to|please accept (this|my)|i would like to apply|i am (excited|thrilled|eager) to apply|i wish to apply/i.test(firstSentence);
+    var sentences = t.replace(/\n+/g, " ").match(/[^.!?]+[.!?]/g) || [];
+    c.sentences = sentences.length;
+    c.numbers = sentences.filter(function (x) { return /\d/.test(x); }).length;
+    c.iStarts = sentences.filter(function (x) { return /^\s*I\b/.test(x); }).length;
+    c.close = /look forward|welcome the (chance|opportunity)|happy to (discuss|talk|share)|would (love|welcome) (to|the)|glad to (discuss|talk)/i.test(t);
+    c.cliches = D.cliches.filter(function (k) { return k.pattern.test(t); });
+    var m = job ? (function () { var nt = norm(t); var req = (job.required || []).map(function (k) { return { label: k.label, hit: k.terms.some(function (term) { return termHit(nt, term); }) }; }); return req; })() : [];
+    c.req = m; c.reqHits = m.filter(function (k) { return k.hit; }).length;
+    // sentences copied from the resume
+    var rnorm = norm(S.resume.text);
+    c.echo = sentences.filter(function (x) { var n = norm(x).trim(); return n.split(" ").length >= 6 && rnorm.indexOf(" " + n.split(" ").slice(0, 6).join(" ") + " ") >= 0; }).length;
+    return c;
+  }
+  function coverChecks(c, job) {
+    var out = "";
+    if (!c) return "";
+    if (c.companyKnown) out += c.company ? checkRow("good", "You named the employer.", " A letter that names " + esc(job.company) + " shows it was written for them, not for anyone.") : checkRow("stop", "The employer is not named.", " Name " + esc(job.company) + " in your first paragraph. A letter that could go to any company reads like it went to every company.");
+    out += c.role ? checkRow("good", "You named the role.", " The reviewer knows exactly which opening you mean.") : checkRow("watch", "The job title is not named.", " Many recruiters fill several roles at once. Name the exact title" + (job && !job.custom ? ", " + esc(job.title) : "") + ", early in the letter.");
+    if (c.whom) out += checkRow("watch", "\"To Whom It May Concern\" feels distant.", " If you can find a name, use it. If not, \"Dear Hiring Manager\" or \"Dear " + (job && !job.custom ? esc(job.company) + " Hiring Team" : "Hiring Team") + "\" is warmer.");
+    out += c.genericOpen ? checkRow("watch", "The opening line is one reviewers read all day.", " \"I am writing to apply\" tells them what they already know. Open with why this role, at this organization, matters to you.") : checkRow("good", "Your opening goes beyond \"I am writing to apply.\"", " That first line is your best chance to sound like a person.");
+    out += c.numbers >= 1 ? checkRow("good", "At least one specific, measurable detail.", " Evidence in a cover letter makes it more than a summary of adjectives.") : checkRow("stop", "No specific evidence yet.", " Pick one accomplishment from your resume and tell the short story behind it: the situation, what you did, and what changed.");
+    if (c.req.length) out += c.reqHits >= 2 ? checkRow("good", "Connected to the posting.", " Your letter speaks to " + c.reqHits + " of the posting's required areas.") : checkRow("watch", "Light connection to the posting.", " Choose one or two requirements from the posting that you have truly done, and show where you did them.");
+    if (c.echo) out += checkRow("watch", "Some sentences repeat your resume.", " A cover letter is the place for the story behind a bullet, not the bullet again. Tell them why it mattered.");
+    if (c.cliches.length) out += checkRow("watch", "Stock phrases found: " + c.cliches.slice(0, 4).map(function (k) { return k.phrase; }).join(", ") + ".", " Replace each one with something that happened.");
+    if (c.sentences && c.iStarts / c.sentences > 0.6) out += checkRow("watch", "Most sentences start with \"I.\"", " Try leading a few with what the employer needs or what you noticed about them.");
+    out += c.words >= 200 && c.words <= 420 ? checkRow("good", "A readable length (" + c.words + " words).", " Long enough to tell one real story, short enough to finish.") : checkRow("watch", c.words < 200 ? "Quite short (" + c.words + " words)." : "On the long side (" + c.words + " words).", c.words < 200 ? " Room for one specific story about why you fit." : " Aim for about one page, three or four short paragraphs. Reviewers skim.");
+    out += c.close ? checkRow("good", "A warm, forward looking close.", " You invited a next conversation.") : checkRow("watch", "The closing could invite a next step.", " End by saying you would welcome the chance to talk about how you could contribute.");
+    return out;
   }
 
   /* ---------------- Packet checks ---------------- */
@@ -348,6 +396,7 @@
     { label: "The template trap", render: stepTemplate, ready: function () { return S.tmpl.photo && S.tmpl.columns && S.tmpl.graphics && S.tmpl.template; }, need: "Answer the four questions about your layout to continue." },
     { label: "Alignment check", render: stepAlign },
     { label: "The sameness test", render: stepSame },
+    { label: "The cover letter check", render: stepCover },
     { label: "Your application packet", render: stepPacket, ready: function () { return S.packet.resumeName && S.packet.resumeSlot && S.packet.hasCover && (S.packet.hasCover === "no" || (S.packet.coverName && S.packet.coverSlot)); }, need: "Name your files and choose an upload slot for each document." },
     { label: "The queue", render: stepQueue },
     { label: "The recruiter scan", render: stepScan },
@@ -384,6 +433,7 @@
     }).join("");
     var html = '<p class="lede">An applicant tracking system, or ATS, is software employers use to collect, organize, search, and move applications through a hiring process. It is a filing cabinet with a search bar, set up differently by every employer. It is not a robot judge.</p>' +
       '<p>Tap each myth to reveal what actually happens. Full sources are listed in APA format at the bottom of this page.</p>' +
+      '<p class="fictional" style="font-style:normal"><strong>Research last reviewed:</strong> ' + esc(D.lastReviewed) + '. Hiring technology changes quickly, so these findings are checked and updated regularly.</p>' +
       '<div class="myths">' + cards + "</div>" +
       '<p style="margin-top:1rem"><button class="btn btn-outline btn-small" type="button" id="reveal-all">Reveal all</button></p>' +
       chair("<p>Here is what I wish every job seeker knew. When I recruited, I reviewed every application before a single rejection went out, not only the ones the system ranked first. Not every employer works that way, and that is exactly why a clear, honest application matters.</p>");
@@ -572,6 +622,30 @@
     return stepShell(i, "The sameness test", html);
   }
 
+  function stepCover(i) {
+    var j = getJob(), src = S.cover.source;
+    var html = '<p class="lede">Many applications ask for a cover letter, and the ones that don\'t often still welcome one. A strong letter does one job your resume can\'t: it tells the story behind your evidence and why <em>this</em> employer.</p>' +
+      (j && j.docs.cover ? '<div class="note watch"><strong>This posting asks for a cover letter.</strong><p>Leaving out a required document is one of the most common reasons an application is set aside.</p></div>' : '<div class="note"><strong>Optional for this posting.</strong><p>You can skip this step, or check a letter you plan to use elsewhere.</p></div>') +
+      '<div class="tabs" role="tablist" aria-label="How to add a cover letter">' +
+      '<button type="button" role="tab" id="ctab-upload" aria-controls="cpanel-upload" aria-selected="' + (src !== "paste" && src !== "sample") + '">Upload a file</button>' +
+      '<button type="button" role="tab" id="ctab-paste" aria-controls="cpanel-paste" aria-selected="' + (src === "paste") + '">Paste text</button>' +
+      '<button type="button" role="tab" id="ctab-sample" aria-controls="cpanel-sample" aria-selected="' + (src === "sample") + '">Use the sample letter</button></div>' +
+      '<div role="tabpanel" id="cpanel-upload" aria-labelledby="ctab-upload"' + (src === "paste" || src === "sample" ? " hidden" : "") + '><div class="dropzone" id="cdropzone"><p><strong>Drop a PDF, Word (.docx), or text file here</strong><br>or choose one from your device.</p><label for="cfile-in" class="sr-only">Choose a cover letter file</label><input type="file" id="cfile-in" accept=".pdf,.docx,.txt"><p class="fictional" style="margin-top:0.8rem">Read on your device only. Not uploaded anywhere.</p></div><div id="cfile-status" aria-live="polite"></div></div>' +
+      '<div role="tabpanel" id="cpanel-paste" aria-labelledby="ctab-paste"' + (src === "paste" ? "" : " hidden") + '><div class="field"><label for="cpaste-in">Paste your cover letter</label><textarea id="cpaste-in" style="font-family:inherit">' + (src === "paste" ? esc(S.cover.text) : "") + "</textarea></div></div>" +
+      '<div role="tabpanel" id="cpanel-sample" aria-labelledby="ctab-sample"' + (src === "sample" ? "" : " hidden") + '><p>A fictional letter from Jordan Rivera, written with common habits on purpose.</p><button class="btn btn-ink" type="button" id="cuse-sample">Load the sample letter</button></div>' +
+      '<div id="cover-results" aria-live="polite"></div>' +
+      chair("<p>When I read a cover letter, I am looking for one thing a resume can't give me: proof that you chose us. Name the company. Name the role. Tell me one true story that connects what you've done to what we need.</p><p>Three short paragraphs that sound like you will always beat one page of polished phrases that could belong to anyone.</p>");
+    return stepShell(i, "The cover letter check", html, { nextLabel: S.cover.text ? "Continue" : "Continue (or skip)" });
+  }
+  function renderCoverResults() {
+    var box = $("#cover-results"); if (!box) return;
+    var j = getJob(), c = coverAnalyze(j);
+    if (!c) { box.innerHTML = ""; return; }
+    if (!S.packet.hasCover) S.packet.hasCover = "yes";
+    if (!S.packet.coverName && S.cover.fileName) S.packet.coverName = S.cover.fileName;
+    box.innerHTML = "<h3>What a reviewer notices</h3>" + coverChecks(c, j);
+  }
+
   function stepPacket(i) {
     var j = getJob(), p = S.packet;
     function slotSel(id, val) {
@@ -597,6 +671,7 @@
       '<div class="timeline" aria-hidden="true"><div class="tl-track"></div><div class="tl-sweet" style="left:0;width:' + (4 / 14 * 100) + '%"></div><div class="tl-you" id="tl-you" style="left:' + (p.days / 14 * 100) + '%"></div><div class="tl-labels"><span>Posted</span><span>Day 4</span><span>Day 7</span><span>Day 14</span></div></div>' +
       '<label for="p-days" class="sr-only">Days after posting</label><input type="range" id="p-days" min="0" max="14" step="1" value="' + p.days + '" aria-valuetext="' + p.days + ' days after posting">' +
       '<p id="p-days-out" aria-live="polite"></p>' +
+      '<div class="note"><strong>Why the early window matters</strong><p>Applications pile up fast. A Federal Reserve Bank of St. Louis analysis of nearly 80 million applications found that 41 percent arrived within 48 hours of posting and 56 percent within 96 hours (Restrepo-Echavarría &amp; Samaniego de la Parra, 2017). That data came mostly from technology, finance, engineering, and other professional roles, so your field may move differently.</p></div>' +
       chair("<p>File names, upload slots, and form fields feel small. They are not small to the person opening 150 files. A file called resume final v2 (1) sitting in the cover letter slot tells me a story before I read a word.</p><p>And please, never type \"see resume\" in an application field. Some systems search those fields, and to a reviewer it can read like a skipped step.</p>") +
       chair("<p>My recommendation on timing: submit within about 72 to 96 hours of a posting going live. That gives you time to tailor your materials and still land in the first review. If you find a great posting on day ten, apply anyway. Late is not the same as never.</p>");
     return stepShell(i, "Your application packet", html);
@@ -779,6 +854,14 @@
     if (p.resumeName.kind !== "good") qs.push(["Packet", "What would a clean file name look like for you? Try FirstName_LastName_Resume.pdf."]);
     if (p.cover.kind === "stop") qs.push(["Packet", "This posting asks for a cover letter. What is one specific reason you want this role at this employer? That reason is the heart of your letter."]);
     if (p.fields.kind !== "good") qs.push(["Packet", "Which application fields could you prepare ahead of time in a document, so you can paste complete answers instead of writing see resume?"]);
+    var cv = coverAnalyze(sc.job);
+    if (cv) {
+      if (cv.companyKnown && !cv.company) qs.push(["Cover letter", "What drew you to " + sc.job.company + " specifically? One honest sentence about that belongs in your first paragraph."]);
+      if (!cv.numbers) qs.push(["Cover letter", "Which one accomplishment would you most want this employer to hear about? What was the situation, what did you do, and what changed?"]);
+      if (cv.genericOpen) qs.push(["Cover letter", "If you met the hiring manager in a hallway, what would your first sentence be? Start your letter there."]);
+    } else if (sc.job && sc.job.docs.cover && sc.p.cover.kind !== "stop") {
+      qs.push(["Cover letter", "This posting asks for a cover letter. What is one specific reason you want this role at this employer? That reason is the heart of your letter."]);
+    }
     if (!qs.length) qs.push(["Next level", "Which single accomplishment are you proudest of? Is it in the top third of your resume where a fast scan will find it?"]);
     return qs;
   }
@@ -967,6 +1050,30 @@
       $("#paste-in").addEventListener("input", function (e) { setResume(e.target.value, "paste", "", {}); });
       $("#use-sample").addEventListener("click", function () { setResume(D.sampleResume, "sample", "", {}); if (!S.jobId) S.jobId = "marketing"; $("#sample-status").innerHTML = ""; });
     }
+    if (label === "The cover letter check") {
+      renderCoverResults();
+      var ctabs = $all('[role="tab"]');
+      function cselect(tab) { ctabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).hidden = !on; }); }
+      ctabs.forEach(function (t, k) {
+        t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+        t.addEventListener("click", function () { cselect(t); });
+        t.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var nx = ctabs[(k + (e.key === "ArrowRight" ? 1 : ctabs.length - 1)) % ctabs.length]; cselect(nx); nx.focus(); e.preventDefault(); } });
+      });
+      var cfin = $("#cfile-in"), cdz = $("#cdropzone"), cst = $("#cfile-status");
+      function chandle(file) {
+        if (!file) return;
+        cst.innerHTML = '<div class="note"><p>Reading ' + esc(file.name) + " on your device...</p></div>";
+        readFile(file).then(function (r) { S.cover = { text: r.text, source: "file", fileName: file.name }; cst.innerHTML = ""; renderCoverResults(); })
+          .catch(function () { cst.innerHTML = '<div class="note stop"><strong>That file could not be read here.</strong><p>Please try a PDF, a .docx, or a .txt file, or paste your text instead.</p></div>'; });
+      }
+      cfin.addEventListener("change", function () { chandle(cfin.files[0]); });
+      ["dragenter", "dragover"].forEach(function (ev) { cdz.addEventListener(ev, function (e) { e.preventDefault(); cdz.classList.add("drag"); }); });
+      ["dragleave", "drop"].forEach(function (ev) { cdz.addEventListener(ev, function (e) { e.preventDefault(); cdz.classList.remove("drag"); }); });
+      cdz.addEventListener("drop", function (e) { chandle(e.dataTransfer.files[0]); });
+      var ctimer;
+      $("#cpaste-in").addEventListener("input", function (e) { S.cover = { text: e.target.value, source: "paste", fileName: "" }; clearTimeout(ctimer); ctimer = setTimeout(renderCoverResults, 400); });
+      $("#cuse-sample").addEventListener("click", function () { S.cover = { text: D.sampleCover, source: "sample", fileName: "" }; if (!S.packet.coverName) S.packet.coverName = "cover letter.docx"; renderCoverResults(); });
+    }
     if (label === "The template trap") {
       tmplFeedback();
       $all('fieldset input[type="radio"]').forEach(function (r) { r.addEventListener("change", function () { S.tmpl[r.name.slice(2)] = r.value; tmplFeedback(); }); });
@@ -1038,6 +1145,7 @@
 
   // Sources (APA 7)
   var srcEl = document.getElementById("sources");
+  var lr = document.getElementById("last-reviewed"); if (lr) lr.textContent = D.lastReviewed;
   if (srcEl) srcEl.innerHTML = D.sources.map(function (s) { return "<li>" + s.apa + ' <a href="' + s.url + '" rel="noopener">' + esc(s.url) + "</a></li>"; }).join("");
 
   go(0, false);

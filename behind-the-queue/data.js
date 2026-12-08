@@ -248,12 +248,14 @@ window.BQ_DATA = {
     { phrase: "excellent communication skills", pattern: /excellent (written and verbal |verbal and written )?communication skills/i, ask: "Show it: who did you communicate with, about what, and what happened?" }
   ],
 
+  lastReviewed: "December 8, 2026",
+
   /* Myths and truths. Sources are listed in APA 7 at the end of the page. */
   myths: [
     {
       myth: "75% of resumes are rejected by a robot before a human ever sees them.",
-      truth: "That number has been repeated for more than a decade without a published study behind it. Fortune traced it to Preptel, a job search services company. In 2025, Enhancv interviewed 25 U.S. recruiters, and 23 said their systems do not automatically reject resumes for formatting, content, or design. What usually happens instead is screening questions, sorting, and a very large number of applications.",
-      src: "Fortune, 2014; Vasileva, 2025"
+      truth: "That number has circulated for more than a decade without a published study behind it. Fortune traced it to Preptel, a job search services company, and in 2025, 23 of 25 U.S. recruiters interviewed by Enhancv said their systems do not automatically reject resumes for formatting, content, or design. The honest picture has a second half, though. A Harvard Business School and Accenture study of 8,720 workers and 2,275 executives found that the screening questions, filters, and rigid requirements employers set up do keep many qualified people from being seen. Few systems reject on their own. The rules employers give them can.",
+      src: "Fortune, 2014; Vasileva, 2025; Fuller et al., 2021"
     },
     {
       myth: "There is one ATS, and one secret trick beats it.",
@@ -261,9 +263,9 @@ window.BQ_DATA = {
       src: "Recruiter experience"
     },
     {
-      myth: "The ATS can tell I used AI and will reject me for it.",
-      truth: "In 2026, Jobscan reported that no major ATS detects AI generated resumes. Some recruiters do use separate detection tools, and those tools are unreliable. The bigger risk is human: when dozens of applications use the same polished phrases, they blend together, and a reviewer notices.",
-      src: "Canzano, 2026"
+      myth: "Any AI help on my resume will hurt me.",
+      truth: "Jobscan reported in 2026 that no major ATS detects AI generated resumes, and the separate detection tools some recruiters use are unreliable. Research also shows the right kind of help can work: in a field experiment with nearly half a million jobseekers, writing assistance that fixed errors and made resumes clearer raised the chance of being hired by about 8 percent. That help clarified people's own words. It did not write for them. Clarity helps. Sameness, when dozens of applicants submit the same generated phrases, is what a reviewer notices.",
+      src: "Canzano, 2026; Wiles et al., 2025"
     },
     {
       myth: "Paste the job description in white text so the system ranks me higher.",
@@ -276,6 +278,16 @@ window.BQ_DATA = {
       src: "O'Donnell, 2018"
     },
     {
+      myth: "A professional photo helps a recruiter connect with me.",
+      truth: "In the United States, most employers prefer resumes without photos. Research shows why: in a field experiment that sent 5,312 CVs to 2,656 job openings, adding a photo changed callback rates based on appearance, and the effect even ran in opposite directions for men and women. A photo invites judgments you cannot control. Let your experience introduce you.",
+      src: "Ruffle & Shtudiner, 2015"
+    },
+    {
+      myth: "It does not matter when I apply, as long as the posting is open.",
+      truth: "Applications arrive fast. A Federal Reserve Bank of St. Louis analysis of nearly 80 million applications found 41 percent arrived within 48 hours of posting and 56 percent within 96 hours. That data came mostly from professional fields like technology and finance, so your field may differ. A strong application sent later can still be read, but early is a real advantage when you can manage it.",
+      src: "Restrepo-Echavarría & Samaniego de la Parra, 2017"
+    },
+    {
       myth: "If I never hear back, it means I was not good enough.",
       truth: "Silence and rejection often have nothing to do with you. Roles get filled internally, budgets change, postings stay open after a decision, and volume is high. Your worth is not measured by a queue.",
       src: "Recruiter experience"
@@ -284,10 +296,27 @@ window.BQ_DATA = {
 
   sources: [
     { apa: "Canzano, E. (2026, May 13). <i>Can ATS detect AI resumes in 2026? Here's the real answer.</i> Jobscan.", url: "https://www.jobscan.co/blog/can-ats-detect-ai-resume/" },
+    { apa: "Fuller, J. B., Raman, M., Sage-Gavin, E., &amp; Hines, K. (2021). <i>Hidden workers: Untapped talent.</i> Harvard Business School Project on Managing the Future of Work and Accenture.", url: "https://pw.hks.harvard.edu/post/hidden-workers-untapped-talent" },
     { apa: "<i>How to keep your resume from getting lost in cyberspace.</i> (2014, August 22). Fortune.", url: "https://fortune.com/2014/08/22/how-to-keep-your-resume-from-getting-lost-in-cyberspace/" },
     { apa: "O'Donnell, R. (2018, November 8). <i>Eye tracking study shows recruiters look at resumes for 7 seconds.</i> HR Dive.", url: "https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/" },
-    { apa: "Vasileva, D. (2025, November 3). <i>Does the ATS reject your resume? 25 recruiters explain what really happens.</i> Enhancv.", url: "https://enhancv.com/blog/does-ats-reject-resumes/" }
+    { apa: "Restrepo-Echavarría, P., &amp; Samaniego de la Parra, B. (2017, November 13). How quickly do people apply for jobs? <i>On the Economy.</i> Federal Reserve Bank of St. Louis.", url: "https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs" },
+    { apa: "Ruffle, B. J., &amp; Shtudiner, Z. (2015). Are good-looking people more employable? <i>Management Science, 61</i>(8), 1760–1776.", url: "https://doi.org/10.1287/mnsc.2014.1927" },
+    { apa: "Vasileva, D. (2025, November 3). <i>Does the ATS reject your resume? 25 recruiters explain what really happens.</i> Enhancv.", url: "https://enhancv.com/blog/does-ats-reject-resumes/" },
+    { apa: "Wiles, E., Munyikwa, Z. T., &amp; Horton, J. J. (2025). Algorithmic writing assistance on jobseekers' resumes increases hires. <i>Management Science, 71</i>(12), 10144–10164.", url: "https://doi.org/10.1287/mnsc.2024.04528" }
   ],
+
+  /* Fictional sample cover letter. Written with common habits on purpose. */
+  sampleCover:
+`To Whom It May Concern,
+
+I am writing to apply for the open position at your company. I am a results driven and passionate recent graduate with excellent communication skills, and I believe I would be a great fit for your team.
+
+During my time as a Social Media Intern, I was responsible for social media posts and helped with events. I also have experience in customer service from my job as a server.
+
+I am a hard working team player and I am confident that my skills make me an ideal candidate. Thank you for your time and consideration.
+
+Sincerely,
+Jordan Rivera`,
 
   /* Fictional sample resume for demonstrations. Written with common early career habits on purpose. */
   sampleResume:

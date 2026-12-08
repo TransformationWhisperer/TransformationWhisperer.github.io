@@ -1,4 +1,4 @@
-/* Behind the Queue: tool styles. Builds on ../assets/css/site.css */
+/* Shared tool styles for every interactive tool. Builds on site.css */
 
 .bq-hero { background: radial-gradient(ellipse at 90% 0%, rgba(245,182,10,0.2), transparent 55%), var(--ink); color: var(--white); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem); }
 .bq-hero h1 { color: var(--white); font-size: clamp(2rem, 4.2vw, 3.2rem); margin-bottom: 0.3em; }
