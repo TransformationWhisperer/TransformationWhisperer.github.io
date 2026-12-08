@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behind the Queue: A Tool Design Case Study | Career Readiness with Ethical AI</title>
+  <meta name="description" content="How Megan O'Connor, SHRM-CP, CPRW, designed Behind the Queue, a private, trauma informed, research backed ATS simulation for early career job seekers and career advisors.">
+  <meta name="author" content="Megan O'Connor, SHRM-CP, CPRW">
+  <meta property="og:title" content="Behind the Queue: A Tool Design Case Study">
+  <meta property="og:description" content="How Megan O'Connor, SHRM-CP, CPRW, designed Behind the Queue, a private, trauma informed, research backed ATS simulation for early career job seekers and career advisors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://transformationwhisperer.github.io/builds/behind-the-queue/">
+  <meta property="og:image" content="https://transformationwhisperer.github.io/assets/img/ttw-logo-dark.png">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  </head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Career Readiness with Ethical AI, home">
+      <img src="../../assets/img/ttw-logo-light.png" alt="Talent Transformation Whisperer, LLC" width="900" height="343">
+      <span>Career Readiness<br>with Ethical AI</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../#tools">Tools</a>
+      <a href="../../builds/" aria-current="page">Builds</a>
+      <a href="../../library/">Library</a>
+      <a href="../../#about">About Megan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero"><div class="wrap cs-hero-grid">
+    <div>
+      <p class="eyebrow"><span class="chev" aria-hidden="true"></span> A tool design case study</p>
+      <h1>Behind <em>the queue</em></h1>
+      <p class="lede">An ATS simulation built from the recruiter's chair, for job seekers and the advisors beside them. How I designed a private, trauma informed, research backed tool that shows early career job seekers what happens after they click Apply.</p>
+      <p style="color:#ddd;margin:0">Megan O'Connor, SHRM-CP, CPRW &middot; December 2026</p>
+    </div>
+    <img src="../../assets/img/case-studies/behind-the-queue.jpg" alt="" width="480" height="621" style="border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-width:260px;justify-self:center">
+  </div></div>
+
+  <section class="paper"><div class="wrap"><article class="cs-article">
+    <div class="facts">
+      <div><b>The tool</b><span>A 15 step, browser based simulation of an applicant tracking system and a recruiter's review.</span></div>
+      <div><b>The learners</b><span>Early career adult job seekers, and the career advisors who use it with them.</span></div>
+      <div><b>The standard</b><span>Nothing stored or sent. WCAG 2.1 AA as the floor. Every claim sourced or labeled as practice.</span></div>
+      <div><b>The method</b><span>Backward design, twenty years of recruiting and coaching practice, and current research.</span></div>
+      <div><b>The format</b><span>Free, no accounts, works on a phone, and usable in an appointment, a workshop, or alone.</span></div>
+      <div><b>Status</b><span>Launched December 2026. A pilot with students and advisors comes next.</span></div>
+    </div>
+
+    <h2><span class="num">01</span> The problem</h2>
+    <p>Students arrive in career appointments already afraid of the applicant tracking system. Many have heard that a robot rejects most resumes before a person ever sees them. That fear sends them toward keyword stuffing, hidden text, and expensive templates, while the things that actually cost them interviews go unnoticed: a misread screening question, a file named "resume final v2," a two column design that scrambles in the parser, a cover letter that never names the employer, and bullet points that sound like everyone else's.</p>
+    <p>I have read applications from the other side of the table for years, and I still volunteer as a recruiter. I wanted a tool that let a job seeker sit in that chair for twenty minutes and leave with the mystery gone and the next step clear.</p>
+    <p class="pull">The goal was never to beat the system. It was to understand it well enough to stop being afraid of it.</p>
+
+    <h2><span class="num">02</span> Starting from the end</h2>
+    <p>I designed backward from what a learner should be able to do when they finish, then built the evidence for each outcome into a step of the simulation.</p>
+    <table>
+      <thead><tr><th scope="col">The learner can</th><th scope="col">Where they practice it</th></tr></thead>
+      <tbody>
+        <tr><td>Separate common ATS myths from documented practice</td><td>Myths and truths, with dated sources</td></tr>
+        <tr><td>Read and answer screening questions accurately and honestly</td><td>Screening questions, with feedback on each answer</td></tr>
+        <tr><td>Explain how design choices affect how a resume is read</td><td>The parse view and the template trap, using their own file</td></tr>
+        <tr><td>Align truthfully to a posting, with evidence</td><td>The alignment check and evidence meter</td></tr>
+        <tr><td>Recognize generic language and replace it with specifics</td><td>The sameness test and cliche check</td></tr>
+        <tr><td>Write a cover letter targeted to one employer</td><td>The cover letter check</td></tr>
+        <tr><td>Prepare a complete, professional application packet</td><td>File names, upload slots, form fields, and timing</td></tr>
+        <tr><td>Revise in their own voice</td><td>A revision coach that asks questions and never rewrites</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">03</span> Seven design decisions</h2>
+    <ol>
+      <li><strong>A simulation, labeled as one.</strong> Every employer, posting, and applicant is fictional, and the page says so. Real systems are configured differently by every employer, and the tool never pretends to predict an outcome.</li>
+      <li><strong>Transparent scoring.</strong> The score shows its weights and explains itself, so the conversation stays on learning rather than on a number.</li>
+      <li><strong>A coach that asks instead of writes.</strong> The revision coach turns each gap into a question only the learner can answer. The optional AI prompt asks the learner's campus approved tool to coach with questions, invent nothing, and hand the pen back.</li>
+      <li><strong>Privacy by design.</strong> Resumes and cover letters are read inside the browser and never uploaded. Fonts and file readers are hosted with the site, there are no cookies or analytics, and closing the tab erases everything.</li>
+      <li><strong>Trauma informed throughout.</strong> No shaming labels, no countdown pressure, and no promises. Screening mismatches are framed as information about fit, not worth. The final step, "If you hear no," exists because rejection is part of every search.</li>
+      <li><strong>Evidence with a date on it.</strong> Research claims carry APA citations and a "last reviewed" date. Lessons from my own recruiting practice are labeled as practice, never dressed up as research.</li>
+      <li><strong>Built for advisors, too.</strong> A sample resume, a sample cover letter, and four sample postings let an advisor demonstrate the whole tool without anyone sharing personal documents in front of peers.</li>
+    </ol>
+
+    <h2><span class="num">04</span> Where research changed my thinking</h2>
+    <p>I went in with strong recruiter instincts and came out with sharper, more honest ones.</p>
+    <p><strong>Automated filters.</strong> The popular claim that most resumes are rejected automatically does not hold up. But a Harvard Business School and Accenture study of 8,720 workers and 2,275 executives found that the requirements and filters employers configure do keep many qualified people from being seen (Fuller et al., 2021). So the tool teaches both truths: few systems reject on their own, and the screening rules employers set up matter a great deal.</p>
+    <p><strong>AI and writing.</strong> I expected to warn learners away from AI. A field experiment with nearly half a million jobseekers found that writing assistance that fixed errors and improved clarity raised the chance of being hired by about 8 percent (Wiles et al., 2025). That help clarified people's own words. So the sameness step now draws a clear line: AI that helps you say your own thing clearly can help you, and AI that writes a version of you that sounds like everyone else is the risk.</p>
+    <p><strong>Timing.</strong> My recommendation to apply within about 72 to 96 hours came from practice. An analysis of nearly 80 million applications found that 56 percent arrive within the first 96 hours of a posting (Restrepo-Echavarría &amp; Samaniego de la Parra, 2017). The data supports the volume pattern, and the tool keeps the window framed as my recommendation rather than a rule.</p>
+
+    <h2><span class="num">05</span> Accessibility, and still learning</h2>
+    <p>I am still learning accessibility myself, and over 2026 it became a part of every build I do. For this tool, that meant:</p>
+    <ol>
+      <li>Semantic headings, labeled form fields, visible focus, and full keyboard navigation.</li>
+      <li>Body text contrast of about 7 to 1, with gold used only where contrast holds.</li>
+      <li>An adjustable timer on the recruiter scan, with pause and untimed options, so no one is rushed.</li>
+      <li>Respect for reduced motion settings in every animation.</li>
+      <li>Automated accessibility checks against WCAG 2.1 and 2.2 criteria on every step, with no violations found at launch.</li>
+    </ol>
+    <p>Automated checks are a floor, not a finish line. Testing with people who use screen readers and other assistive technology is part of the pilot.</p>
+
+    <h2><span class="num">06</span> What I will test next</h2>
+    <ol>
+      <li><strong>A pilot with students and advisors.</strong> Where do people get stuck, what surprises them, and what do they change in their materials afterward?</li>
+      <li><strong>Confidence before and after.</strong> A short, voluntary reflection on how confident learners feel about the application process.</li>
+      <li><strong>Advisor use.</strong> How advisors fold the tool into appointments and workshops, and what they need that it does not yet offer.</li>
+      <li><strong>A research review every term.</strong> Hiring technology changes quickly, and the myths deserve fresh evidence.</li>
+    </ol>
+    <p class="btn-row" style="margin-top:1.5rem"><a class="btn btn-gold" href="../../behind-the-queue/">Try Behind the Queue</a><a class="btn btn-outline" href="../">See all builds</a></p>
+
+    <h2><span class="num">07</span> References</h2>
+    <ul class="refs">
+      <li>Fuller, J. B., Raman, M., Sage-Gavin, E., &amp; Hines, K. (2021). <i>Hidden workers: Untapped talent.</i> Harvard Business School Project on Managing the Future of Work and Accenture. <a href="https://pw.hks.harvard.edu/post/hidden-workers-untapped-talent">https://pw.hks.harvard.edu/post/hidden-workers-untapped-talent</a></li>
+      <li>Restrepo-Echavarría, P., &amp; Samaniego de la Parra, B. (2017, November 13). How quickly do people apply for jobs? <i>On the Economy.</i> Federal Reserve Bank of St. Louis. <a href="https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs">https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs</a></li>
+      <li>Wiles, E., Munyikwa, Z. T., &amp; Horton, J. J. (2025). Algorithmic writing assistance on jobseekers' resumes increases hires. <i>Management Science, 71</i>(12), 10144–10164. <a href="https://doi.org/10.1287/mnsc.2024.04528">https://doi.org/10.1287/mnsc.2024.04528</a></li>
+      <li>World Wide Web Consortium. (2018). <i>Web content accessibility guidelines (WCAG) 2.1.</i> <a href="https://www.w3.org/TR/WCAG21/">https://www.w3.org/TR/WCAG21/</a></li>
+    </ul>
+    <p style="font-size:0.92rem;color:var(--gray)">The full source list for the tool, including the Ladders eye tracking study and the research on photos and hiring, is in the <a href="../../behind-the-queue/#advisor-guide">advisor guide</a>.</p>
+  </article></div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="../../assets/img/ttw-logo-light.png" alt="Talent Transformation Whisperer, LLC" width="900" height="343" loading="lazy">
+        <p>Career Readiness with Ethical AI. Free learning tools by Megan O'Connor, SHRM-CP, CPRW.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="../../behind-the-queue/">Behind the Queue</a></li>
+          <li><a href="../../fair-ready/">Fair Ready</a></li>
+          <li><a href="../../everything-counts/">Everything Counts</a></li>
+          <li><a href="../../service-to-story/">Service to Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="../../builds/">Builds and case studies</a></li>
+          <li><a href="../../library/">The TTW Library</a></li>
+          <li><a href="https://transformwithttw.com/" rel="noopener">transformwithttw.com</a></li>
+          <li><a href="https://www.linkedin.com/in/megan-rose-msml/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@TalentTransformationWhisperer" rel="noopener">YouTube</a></li>
+          <li><a href="mailto:support@transformwithttw.com">support@transformwithttw.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>AI-Assisted Content Disclaimer:</strong> This site was developed with AI assistance and has been reviewed, verified, and approved by Megan O'Connor, SHRM-CP, CPRW, as the human expert of record. Final content reflects the author's professional judgment and subject matter expertise.</p>
+      <p>The tools on this site are educational. They are not real applicant tracking systems, are not affiliated with any employer, agency, or software vendor, and do not store or share anything you enter.</p>
+      <p>&copy; 2026 Talent Transformation Whisperer, LLC. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

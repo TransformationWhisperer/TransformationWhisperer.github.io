@@ -4,29 +4,20 @@ Free, private, interactive learning tools for early career job seekers and the c
 
 **Visit the site:** https://transformationwhisperer.github.io
 
-## Behind the Queue
+## The tools
 
-An educational applicant tracking system (ATS) simulation. Follow one application from the moment you click Apply to the moment a person reads it:
+1. **Behind the Queue.** An educational applicant tracking system simulation: myths and truths (with dated, cited research), screening questions, the parse view, the template trap, alignment, the sameness test, a cover letter check, the application packet, a queue of 150 fictional applicants, a recruiter scan, a revision coach that asks questions instead of rewriting, and what to remember if you hear no.
+2. **Fair Ready.** A career fair from start to finish: goal, target list, a 30 second introduction, questions worth asking, a packing list, a day of game plan, and thank you notes built from the person's own notes.
+3. **Everything Counts.** Skills from caregiving, volunteering, community leadership, running a household, and time away, named in workplace language, plus a three sentence answer about gaps that the person controls.
+4. **Service to Story.** Transferable skills from military service, leadership described by scope and results, a jargon check, and links to official Department of Labor tools. It does not translate ranks or occupational codes.
 
-1. Myths and truths about applicant tracking systems
-2. Screening (knockout) questions
-3. The parse view: your resume as plain text
-4. The template trap: photos, columns, and graphics
-5. Alignment with a job posting, and the evidence behind it
-6. The sameness test and cliche check
-7. Your application packet: file names, upload slots, form fields, and timing
-8. The queue: where you land among 150 fictional applicants
-9. The recruiter scan
-10. Results, a revision coach that asks questions instead of rewriting, and an optional guarded prompt for a campus approved AI tool
-11. What to remember if you hear no
+## Builds and case studies
+
+The `builds/` page gathers design case studies, including a full case study of Behind the Queue. The `library/` page lists Megan's books, free resources, and programs.
 
 ## Privacy
 
 Everything runs in the visitor's browser. Resumes and job postings are never uploaded, saved, or transmitted. The site uses no cookies, accounts, or analytics.
-
-## Coming soon
-
-Service to Story, Everything Counts, and Fair Ready.
 
 ## Third party components
 
