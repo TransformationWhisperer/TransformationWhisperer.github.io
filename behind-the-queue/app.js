@@ -290,6 +290,53 @@
     return Promise.reject(new Error("unsupported"));
   }
 
+  /* ---------------- Go deeper: TTW resources by step ---------------- */
+  var IMG = "../assets/img/";
+  var GO = {
+    "Myths and truths": [
+      { id: "gps", why: "Ready for the whole picture of using AI in a job search without losing your voice? The free toolkit is built on the GPS Principle: AI navigates, you drive." }
+    ],
+    "The posting": [
+      { id: "firstsearch", why: "New to all of this? This free guide walks through a first job search in six stages, from reading postings to tracking applications." },
+      { id: "plot", why: "Not sure how your experience connects to a posting? Plot Twist helps you find the golden thread and inventory your transferable skills." }
+    ],
+    "The template trap": [
+      { id: "ync", why: "Ready to rebuild? Your Next Chapter walks you step by step to a clean, finished resume, cover letter, and LinkedIn profile." }
+    ],
+    "The sameness test": [
+      { id: "plot", why: "The details only you can tell are your golden thread. Plot Twist helps you find them and turn them into a pitch that sounds like you." },
+      { id: "cef", why: "Using AI? Check anything it gives you through five lenses, including authenticity and privacy, before it goes on your resume." }
+    ],
+    "Your application packet": [
+      { id: "cctp", why: "Show Up and Stand Out, one of the six workbooks in this program, covers resumes, LinkedIn, interview stories, and your wellbeing during the search." }
+    ],
+    "The queue": [
+      { id: "cpr", why: "Waiting in a queue you cannot see is exhausting. Job Search CPR is a care plan for the search itself." },
+      { id: "detox", why: "For the days the waiting drains you, this free grounding workbook helps you steady your energy." }
+    ],
+    "If you hear no": [
+      { id: "hggh", why: "If a hard job or a hard search has shaken your confidence, this guide pairs healing with your next steps, at your own pace." },
+      { id: "whole", why: "Free, gentle, and built for anyone returning to work after burnout or a harmful workplace." },
+      { id: "unveil", why: "Come back to who you are. The free UNVEIL assessment is a place to start." }
+    ]
+  };
+  function goDeeper(label) {
+    var items = GO[label];
+    return items && window.TTW ? window.TTW.panel(items, IMG) : "";
+  }
+  function personalShelf(sc) {
+    var picks = [], seen = {};
+    function add(id, why) { if (!seen[id]) { seen[id] = 1; picks.push({ id: id, why: why }); } }
+    if (!sc.passed) add("hggh", "A screening mismatch is information about fit, not your worth. This guide helps you get clear on roles that fit your life.");
+    var ev = sc.parts[2], vo = sc.parts[4], al = sc.parts[1], rd = sc.parts[0], pk = sc.parts[3];
+    if (ev.pts / ev.max < 0.6 || vo.pts / vo.max < 0.6) add("plot", "Your coaching questions point to evidence and voice. Plot Twist is built for exactly that: your skills, your story, your words.");
+    if (rd.pts / rd.max < 0.8 || pk.pts / pk.max < 0.8) add("ync", "Your coaching questions point to clean, complete materials. Your Next Chapter helps you finish them step by step.");
+    if (al.pts / al.max < 0.6) add("firstsearch", "Targeting takes practice. This free guide shows how to read postings and choose roles where your real experience lines up.");
+    add("gps", "Keep AI in the passenger seat with free prompts built on the GPS Principle.");
+    add("cpr", "However this score landed, take care of yourself through the search. Job Search CPR is your care plan.");
+    return picks.slice(0, 4);
+  }
+
   /* ---------------- Steps ---------------- */
   var STEPS = [
     { label: "Welcome", render: stepWelcome },
@@ -313,7 +360,7 @@
     var prev = i > 0 ? '<button class="btn btn-outline" type="button" data-go="' + (i - 1) + '"><span aria-hidden="true">&larr;</span> Back</button>' : "<span></span>";
     var next = i < STEPS.length - 1 ? '<button class="btn btn-gold" type="button" data-next>' + (opts.nextLabel || "Continue") + ' <span aria-hidden="true">&rarr;</span></button>' : "";
     return '<article class="step" aria-labelledby="step-title"><p class="step-kicker"><span class="chev" aria-hidden="true"></span> Step ' + (i + 1) + " of " + STEPS.length + "</p>" +
-      '<h2 id="step-title" tabindex="-1">' + title + "</h2>" + body +
+      '<h2 id="step-title" tabindex="-1">' + title + "</h2>" + body + goDeeper(STEPS[i].label) +
       '<p class="sr-only" id="need-msg" aria-live="assertive"></p>' +
       '<div class="step-nav no-print">' + prev + next + "</div></article>";
   }
@@ -770,6 +817,9 @@
       '<p>This prompt asks the AI to coach you with questions and to never write or invent for you.</p>' +
       '<div class="prompt-box" id="g-prompt" tabindex="0" role="region" aria-label="Guarded AI prompt">' + esc(guardedPrompt(sc)) + "</div>" +
       '<div class="btn-row" style="margin-top:0.8rem"><button class="btn btn-ink btn-small" type="button" id="copy-prompt">Copy the prompt</button></div>' +
+      "<h3>Your resource shelf</h3><p>Based on your results, these are the next steps Megan would point you toward. Free resources are marked Free.</p>" +
+      (window.TTW ? window.TTW.panel(personalShelf(sc), IMG, "Picked for you") : "") +
+      '<p style="font-size:0.95rem">Are you a career advisor? See <a href="#advisor-guide">resources for advisors</a> at the bottom of this page.</p>' +
       "<h3>Take your plan with you</h3><p>Download a plain text action plan to your own device, or print this page. Nothing is kept here.</p>" +
       '<div class="btn-row"><button class="btn btn-gold" type="button" id="dl-plan">Download my action plan (.txt)</button><button class="btn btn-outline" type="button" id="print-plan">Print this page</button></div>';
     return stepShell(i, "Results and revision coach", html, { nextLabel: "One more thing" });
@@ -805,6 +855,10 @@
     lines.push("  Every form field completed. Never write \"see resume.\"");
     lines.push("  Submit within about 72 to 96 hours of posting when possible (Megan O'Connor's recommendation)");
     lines.push("  No photo for U.S. applications. One column, black and white, readable font, no typos.");
+    lines.push("");
+    lines.push("RESOURCES TO GO DEEPER (by Megan O'Connor)");
+    if (window.TTW) personalShelf(sc).forEach(function (p) { var r = window.TTW.R[p.id]; lines.push("  " + r.title + (r.kind === "free" ? " (free)" : r.kind === "book" ? " (book)" : " (program)") + ": " + r.url); });
+    lines.push("  Free AI Career Academy: " + (window.TTW ? window.TTW.ACADEMY : "https://transformwithttw.com/ai-career-academy"));
     lines.push("");
     lines.push("THE GOVERNING QUESTION");
     lines.push("Could I defend every word of this in an interview?");
@@ -975,6 +1029,12 @@
     S = freshState(); go(0); toast("Everything was cleared.");
   });
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (STEPS[S.step].label === "The queue") layoutQueue(); }, 150); });
+
+  // Advisor resources
+  var adv = document.getElementById("advisor-resources");
+  if (adv && window.TTW) adv.innerHTML = window.TTW.panel([
+    { id: "cydew" }, { id: "wd" }, { id: "wdrepro" }, { id: "srt" }, { id: "nmr" }, { id: "consult" }
+  ], IMG, "Resources for advisors and hiring teams");
 
   // Sources (APA 7)
   var srcEl = document.getElementById("sources");

@@ -31,6 +31,7 @@
       <a href="./" aria-current="page">Home</a>
       <a href="behind-the-queue/">Behind the Queue</a>
       <a href="#toolkit">The Toolkit</a>
+      <a href="#library">The Library</a>
       <a href="#advisors">For Advisors</a>
       <a href="#about">About Megan</a>
     </nav>
@@ -143,6 +144,7 @@
     <div class="wrap">
       <blockquote>Could you defend every word of this in an interview? <em>When the answer is yes, you are ready.</em></blockquote>
       <cite>The governing question from <span lang="en">Can You Defend Every Word?</span> by Megan O'Connor</cite>
+      <div class="covers-row" id="covers-row"></div>
     </div>
   </section>
 
@@ -170,6 +172,22 @@
           <p>Trauma informed and accessible, for people navigating real circumstances, not idealized candidates.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="white" id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="narrow">
+        <p class="eyebrow"><span class="chev" aria-hidden="true"></span> The TTW Library</p>
+        <h2 id="library-title">Keep going after the simulation</h2>
+        <p class="lede">The tools on this site are a starting point. These books, free guides, and programs by Megan go deeper, for job seekers, for the advisors beside them, and for the people doing the hiring.</p>
+      </div>
+      <div class="shelf"><h3><span class="chev" aria-hidden="true"></span> For job seekers</h3><div class="shelf-grid" data-shelf="hggh,cpr,plot"></div></div>
+      <div class="shelf"><h3><span class="chev" aria-hidden="true"></span> For career advisors and educators</h3><div class="shelf-grid two" data-shelf="cydew,wd"></div></div>
+      <div class="shelf"><h3><span class="chev" aria-hidden="true"></span> For recruiters and hiring managers</h3><div class="shelf-grid two" data-shelf="nmr,consult"></div></div>
+      <div class="shelf"><h3><span class="chev" aria-hidden="true"></span> Free on transformwithttw.com</h3><div class="shelf-grid" data-shelf="gps,firstsearch,cef,detox,whole,unveil"></div></div>
+      <div class="shelf"><h3><span class="chev" aria-hidden="true"></span> Programs in the TTW Store</h3><div class="shelf-grid" data-shelf="ync,cctp,srt"></div></div>
+      <p style="margin-top:2rem" class="btn-row"><a class="btn btn-gold" href="https://transformwithttw.com/store" rel="noopener">Visit the TTW Store</a><a class="btn btn-outline" href="https://transformwithttw.com/ai-career-academy" rel="noopener">Explore the free AI Career Academy</a></p>
     </div>
   </section>
 
@@ -208,20 +226,13 @@
           <span class="cred">SHRM-CP</span><span class="cred">CPRW</span><span class="cred">Trauma Informed Career Coach</span><span class="cred">Founder, TTW</span>
         </div>
         <p>I have spent more than twenty years in HR, recruiting, workforce development, and higher education. I have read the stack from the recruiter's chair, and I still volunteer as a recruiter today. I teach credit bearing courses in ethical AI for career readiness, and I am a doctoral candidate in Leadership and Learning with a specialization in Organizational Psychology.</p>
-        <p>I built this site because job seekers deserve to see how hiring really works, without the fear, the myths, or the sales pitch. Everything here is free, private, and built to help you show up as yourself.</p>
+        <p>I built this site because job seekers deserve to see how hiring really works, without the fear or the myths. The tools here are free, private, and built to help you show up as yourself. When you want to go deeper, my books, guides, and programs are here for you, never required.</p>
         <div class="btn-row">
           <a class="btn btn-ink btn-small" href="https://transformwithttw.com/" rel="noopener">Website</a>
           <a class="btn btn-outline btn-small" href="https://www.linkedin.com/in/megan-rose-msml/" rel="noopener">LinkedIn</a>
           <a class="btn btn-outline btn-small" href="https://www.youtube.com/@TalentTransformationWhisperer" rel="noopener">YouTube</a>
         </div>
-        <div class="book">
-          <img src="assets/img/can-you-defend-every-word-cover.jpg" alt="Book cover: Can You Defend Every Word? Ethical AI for Career Advisors Who Coach, Teach, and Build" width="560" height="614" loading="lazy">
-          <div>
-            <p class="eyebrow" style="margin-bottom:0.4rem">The book behind the tools</p>
-            <p><strong>Can You Defend Every Word?</strong> Ethical AI for Career Advisors Who Coach, Teach, and Build</p>
-            <a class="btn btn-gold btn-small" href="https://www.amazon.com/dp/B0HQH99BTN" rel="noopener">View on Amazon</a>
-          </div>
-        </div>
+        <p style="margin-top:1.4rem"><a class="btn btn-gold btn-small" href="#library">Explore Megan's books and resources</a></p>
       </div>
     </div>
   </section>
@@ -260,5 +271,19 @@
     </div>
   </div>
 </footer>
+<script src="assets/js/resources.js"></script>
+<script>
+(function () {
+  var T = window.TTW; if (!T) return;
+  document.querySelectorAll("[data-shelf]").forEach(function (el) {
+    el.innerHTML = el.getAttribute("data-shelf").split(",").map(function (id) { return T.card(id.trim(), "assets/img/"); }).join("");
+  });
+  var row = document.getElementById("covers-row");
+  if (row) row.innerHTML = ["hggh", "cpr", "plot", "cydew", "wd", "nmr"].map(function (id) {
+    var r = T.R[id];
+    return '<a href="' + r.url + '" rel="noopener" target="_blank"><img src="assets/img/' + r.img + '" alt="' + r.title.replace(/"/g, "&quot;") + ' on Amazon (opens in a new tab)" width="420" height="650" loading="lazy"></a>';
+  }).join("");
+})();
+</script>
 </body>
 </html>
