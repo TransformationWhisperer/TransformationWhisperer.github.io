@@ -1115,7 +1115,7 @@
       $("#dl-plan").addEventListener("click", function () {
         var blob = new Blob([planText()], { type: "text/plain;charset=utf-8" });
         var url = URL.createObjectURL(blob), aEl = document.createElement("a");
-        aEl.href = url; aEl.download = "Behind_the_Queue_Action_Plan.txt"; document.body.appendChild(aEl); aEl.click();
+        aEl.href = url; aEl.download = "Behind_the_Queue_Action_Plan.txt"; aEl.textContent = "Download action plan"; aEl.hidden = true; document.body.appendChild(aEl); aEl.click();
         setTimeout(function () { URL.revokeObjectURL(url); aEl.remove(); }, 500);
       });
       $("#print-plan").addEventListener("click", function () { window.print(); });
