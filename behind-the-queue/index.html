@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behind the Queue: An ATS Simulation | Career Readiness with Ethical AI</title>
+  <meta name="description" content="Behind the Queue is a free, private applicant tracking system simulation for early career job seekers and career advisors. See what happens after you click Apply. Nothing you type or upload leaves your browser.">
+  <meta name="author" content="Megan O'Connor, SHRM-CP, CPRW">
+  <meta property="og:title" content="Behind the Queue: See what happens after you click Apply">
+  <meta property="og:description" content="A free, private ATS simulation by Megan O'Connor, SHRM-CP, CPRW. Nothing leaves your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://transformationwhisperer.github.io/behind-the-queue/">
+  <meta property="og:image" content="https://transformationwhisperer.github.io/assets/img/ttw-logo-dark.png">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="bq.css">
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to the simulation</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Career Readiness with Ethical AI, home">
+      <img src="../assets/img/ttw-logo-light.png" alt="Talent Transformation Whisperer, LLC" width="900" height="343">
+      <span>Career Readiness<br>with Ethical AI</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="./" aria-current="page">Behind the Queue</a>
+      <a href="#advisor-guide">Advisor Guide</a>
+      <a href="../#about">About Megan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="bq-hero">
+    <div class="wrap">
+      <p class="sim-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Educational simulation. Nothing leaves your browser.</p>
+      <h1>Behind the <em>Queue</em></h1>
+      <p class="lede">See what happens after you click Apply: the screening questions, the parser, the match, the queue, and the human who finally opens your file. Then leave with a plan that is still in your own words.</p>
+    </div>
+  </div>
+
+  <div class="wrap bq-shell">
+    <aside class="rail no-print" aria-label="Simulation steps">
+      <h2 id="rail-title">Your journey</h2>
+      <ol id="rail" aria-labelledby="rail-title"></ol>
+      <div class="rail-progress" aria-hidden="true"><i id="rail-bar"></i></div>
+      <p class="rail-note" id="rail-count" aria-live="polite"></p>
+      <button class="btn btn-outline btn-small" type="button" id="clear-all">Clear everything and start over</button>
+      <p class="rail-note">Your work lives only in this browser tab. Refreshing or closing the tab erases it.</p>
+    </aside>
+
+    <div class="stage" id="stage" tabindex="-1" aria-live="off">
+      <noscript>
+        <div class="step">
+          <h2>Please turn on JavaScript</h2>
+          <p>Behind the Queue runs entirely inside your browser, which requires JavaScript. Nothing you enter is sent anywhere.</p>
+        </div>
+      </noscript>
+    </div>
+  </div>
+
+  <section class="white" id="advisor-guide" aria-labelledby="ag-title">
+    <div class="wrap narrow">
+      <p class="eyebrow"><span class="chev" aria-hidden="true"></span> For career advisors and educators</p>
+      <h2 id="ag-title">Advisor guide</h2>
+      <p class="lede">Behind the Queue is designed for early career adult job seekers, and for the advisors who support them in appointments, workshops, and courses.</p>
+
+      <h3>Ways to use it</h3>
+      <ol>
+        <li><strong>One on one appointment (20 to 30 minutes).</strong> Let the student drive while you sit beside them. Pause at the Parse View and the Recruiter Scan; those two screens tend to open the best conversations.</li>
+        <li><strong>Workshop or class (45 to 60 minutes).</strong> Project the simulation using the built in sample resume and a sample posting, so no one shares personal documents in front of peers. Invite participants to run their own resumes privately afterward.</li>
+        <li><strong>Pre appointment reflection.</strong> Ask students to complete the simulation and bring their downloaded action plan to their resume review.</li>
+      </ol>
+
+      <h3>Discussion prompts</h3>
+      <ol>
+        <li>Which myth did you believe before today? Where did you first hear it?</li>
+        <li>What surprised you in the plain text view of your resume?</li>
+        <li>Which screening question would have been easiest to misread? Why?</li>
+        <li>Find one bullet you could defend with a specific story in an interview. Find one you could not yet defend.</li>
+        <li>What is one detail about your experience that no other applicant could write?</li>
+      </ol>
+
+      <h3>Ethical and privacy notes</h3>
+      <ol>
+        <li>Nothing is saved or transmitted. Files are read inside the browser and discarded when the tab closes.</li>
+        <li>The score is a teaching device with transparent weights, not a prediction. Real systems are configured differently by every employer.</li>
+        <li>The optional AI step gives students a guarded prompt for their campus approved AI tool. It asks the AI to coach with questions rather than rewrite, and reminds students to remove personal information first. Follow your institution's AI and data guidance.</li>
+        <li>Lessons labeled "From the Recruiter's Chair" are Megan O'Connor's professional recommendations from her recruiting experience, not universal rules.</li>
+      </ol>
+      <p>Free for educational use. Please share the link rather than copying the tool or its content. To bring a facilitated session to your campus or team, visit <a href="https://transformwithttw.com/" rel="noopener">transformwithttw.com</a>.</p>
+
+      <h3 id="sources-title">Sources</h3>
+      <ul class="sources-list" id="sources"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="../assets/img/ttw-logo-light.png" alt="Talent Transformation Whisperer, LLC" width="900" height="343" loading="lazy">
+        <p>Career Readiness with Ethical AI. Free learning tools by Megan O'Connor, SHRM-CP, CPRW.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="./">Behind the Queue</a></li>
+          <li><a href="#advisor-guide">Advisor Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="https://transformwithttw.com/" rel="noopener">transformwithttw.com</a></li>
+          <li><a href="https://www.linkedin.com/in/megan-rose-msml/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@TalentTransformationWhisperer" rel="noopener">YouTube</a></li>
+          <li><a href="mailto:support@transformwithttw.com">support@transformwithttw.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>AI-Assisted Content Disclaimer:</strong> This site was developed with AI assistance and has been reviewed, verified, and approved by Megan O'Connor, SHRM-CP, CPRW, as the human expert of record. Final content reflects the author's professional judgment and subject matter expertise.</p>
+      <p>Behind the Queue is an educational simulation. It is not a real applicant tracking system, is not affiliated with any employer or software vendor, and does not predict any hiring decision. All employers, job postings, and applicants shown are fictional.</p>
+      <p>&copy; 2026 Talent Transformation Whisperer, LLC. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
