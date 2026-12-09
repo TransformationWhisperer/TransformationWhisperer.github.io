@@ -1,0 +1,377 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.383
+Hello everyone, my name's Megan O'Connor.
+
+2
+00:00:03.433 --> 00:00:09.648
+I invite you to grab a coffee with me for a few minutes while I show you something
+
+3
+00:00:09.698 --> 00:00:15.150
+I built for job seekers, and tell you a little bit about how I built it.
+
+4
+00:00:15.800 --> 00:00:18.583
+This is Career Readiness with Ethical AI.
+
+5
+00:00:18.633 --> 00:00:23.904
+I've spent more than twenty years in HR, coaching, and workforce development,
+
+6
+00:00:23.954 --> 00:00:28.050
+and a lot of that time on the other side of the hiring desk.
+
+7
+00:00:28.700 --> 00:00:31.130
+Think of this as a little tour.
+
+8
+00:00:31.180 --> 00:00:35.690
+I'm inviting you behind the queue and behind the curtain,
+
+9
+00:00:35.740 --> 00:00:39.450
+to see how I actually design and build with AI.
+
+10
+00:00:40.100 --> 00:00:41.765
+This site does two things.
+
+11
+00:00:41.815 --> 00:00:46.450
+It gives job seekers and career advisors free tools they can use today,
+
+12
+00:00:47.100 --> 00:00:51.592
+and it shows you my thinking: the handwritten notes, the questions I ask,
+
+13
+00:00:51.642 --> 00:00:55.450
+the choices I make, and the people who helped me get it right.
+
+14
+00:00:56.100 --> 00:00:59.961
+Every tool here has its own page that tells that story.
+
+15
+00:01:00.011 --> 00:01:00.957
+So come on in.
+
+16
+00:01:01.007 --> 00:01:02.450
+I'm glad you're here.
+
+17
+00:01:03.100 --> 00:01:05.006
+Everything here is free.
+
+18
+00:01:05.056 --> 00:01:07.776
+No accounts, no email, no payment.
+
+19
+00:01:07.826 --> 00:01:11.524
+And nothing you type ever leaves your browser.
+
+20
+00:01:11.574 --> 00:01:14.050
+I built it that way on purpose.
+
+21
+00:01:14.700 --> 00:01:17.802
+Behind the Queue started with a frustration.
+
+22
+00:01:17.852 --> 00:01:22.243
+Job seekers kept hearing about bulletproof, ATS proof resumes.
+
+23
+00:01:22.293 --> 00:01:24.679
+There are no guarantees like that.
+
+24
+00:01:24.729 --> 00:01:29.550
+So I wanted to show them what really happens after they click Apply.
+
+25
+00:01:30.200 --> 00:01:31.761
+We start with the myths.
+
+26
+00:01:31.811 --> 00:01:34.111
+Some of them you've probably heard.
+
+27
+00:01:34.161 --> 00:01:39.550
+Each one comes with the research behind it, and a date, so you know it's current.
+
+28
+00:01:40.200 --> 00:01:41.738
+Then you pick a job.
+
+29
+00:01:41.788 --> 00:01:48.250
+These are fictional postings, or you can paste in one you're actually considering.
+
+30
+00:01:48.900 --> 00:01:53.500
+Screening questions are where I watched good candidates disappear.
+
+31
+00:01:53.550 --> 00:01:55.966
+Not because they weren't qualified.
+
+32
+00:01:56.016 --> 00:01:59.982
+They rushed, or a question was worded in a confusing way.
+
+33
+00:02:00.032 --> 00:02:01.250
+So slow down here.
+
+34
+00:02:01.900 --> 00:02:03.861
+Next, you add your resume.
+
+35
+00:02:03.911 --> 00:02:06.569
+It's read right on your own device.
+
+36
+00:02:06.619 --> 00:02:10.050
+I never see it, and neither does anyone else.
+
+37
+00:02:10.700 --> 00:02:14.068
+And this is what the system might actually see.
+
+38
+00:02:14.118 --> 00:02:16.468
+That beautiful two column design?
+
+39
+00:02:16.518 --> 00:02:21.050
+Sometimes it turns into a jumble before a person ever reads it.
+
+40
+00:02:21.700 --> 00:02:25.776
+And if you used a template with a photo or heavy graphics,
+
+41
+00:02:25.826 --> 00:02:27.696
+you'll get honest feedback.
+
+42
+00:02:27.746 --> 00:02:28.550
+Never shame.
+
+43
+00:02:29.200 --> 00:02:33.559
+Here you can see which skills from the posting your resume shows,
+
+44
+00:02:33.609 --> 00:02:36.950
+and whether you backed them up with real examples.
+
+45
+00:02:37.600 --> 00:02:39.586
+Oh, this one matters to me.
+
+46
+00:02:39.636 --> 00:02:45.769
+When your resume sounds like everyone else's, the tool doesn't rewrite it for you.
+
+47
+00:02:45.819 --> 00:02:47.503
+It asks you a question.
+
+48
+00:02:47.553 --> 00:02:51.650
+Your answer becomes your next draft, in your own words.
+
+49
+00:02:52.300 --> 00:02:56.948
+And the cover letter check looks for the simple things that get missed.
+
+50
+00:02:56.998 --> 00:02:58.602
+Did you name the company?
+
+51
+00:02:58.652 --> 00:02:59.197
+The role?
+
+52
+00:02:59.247 --> 00:03:01.050
+Did you tell one true story?
+
+53
+00:03:01.700 --> 00:03:03.739
+Then the little details.
+
+54
+00:03:03.789 --> 00:03:11.050
+A file called "resume final version two" says something before anyone even opens it.
+
+55
+00:03:11.700 --> 00:03:13.905
+From my own hiring experience,
+
+56
+00:03:13.955 --> 00:03:19.919
+I encourage people to apply within about three or four days of the posting going
+
+57
+00:03:19.969 --> 00:03:20.295
+live.
+
+58
+00:03:20.345 --> 00:03:22.550
+Applications can pile up fast.
+
+59
+00:03:23.200 --> 00:03:25.102
+And here is the queue.
+
+60
+00:03:25.153 --> 00:03:30.339
+Your application, sitting among a hundred and fifty others.
+
+61
+00:03:30.389 --> 00:03:32.646
+It can be humbling to see.
+
+62
+00:03:32.696 --> 00:03:37.350
+It's also why being clear and honest matters so much.
+
+63
+00:03:38.000 --> 00:03:40.038
+Now you sit in my chair.
+
+64
+00:03:40.088 --> 00:03:46.650
+You get just a few seconds to scan a resume, the way a busy recruiter might.
+
+65
+00:03:47.300 --> 00:03:52.974
+Your results come with a score, but I show you exactly how it's calculated.
+
+66
+00:03:53.024 --> 00:03:55.950
+It's for learning, not for judging you.
+
+67
+00:03:56.600 --> 00:04:00.496
+Then the coach asks you questions only you can answer.
+
+68
+00:04:00.546 --> 00:04:02.250
+It never writes for you.
+
+69
+00:04:02.900 --> 00:04:09.350
+If you want to use AI, there's a prompt you can take to your own approved tool.
+
+70
+00:04:09.400 --> 00:04:15.850
+It tells the AI to ask questions, invent nothing, and hand the pen back to you.
+
+71
+00:04:16.500 --> 00:04:23.339
+And because rejection is part of every search, there's a step called If You Hear No.
+
+72
+00:04:23.389 --> 00:04:24.979
+A no is information.
+
+73
+00:04:25.029 --> 00:04:27.850
+It's never a measure of your worth.
+
+74
+00:04:28.500 --> 00:04:33.695
+If you're a career advisor, all of this works in an appointment or a workshop,
+
+75
+00:04:33.745 --> 00:04:36.250
+with guides and sources ready for you.
+
+76
+00:04:36.900 --> 00:04:39.608
+Fair Ready walks you through a career fair,
+
+77
+00:04:39.658 --> 00:04:43.650
+from your goal all the way to a thank you note people remember.
+
+78
+00:04:44.300 --> 00:04:46.911
+Everything Counts is close to my heart.
+
+79
+00:04:46.961 --> 00:04:52.030
+It helps people name the skills they built caring for family, volunteering,
+
+80
+00:04:52.080 --> 00:04:54.350
+or rebuilding after a hard season.
+
+81
+00:04:55.000 --> 00:05:00.354
+And Service to Story helps veterans translate their service into civilian words,
+
+82
+00:05:00.404 --> 00:05:02.650
+without ever stretching the truth.
+
+83
+00:05:03.300 --> 00:05:06.234
+Thank you for taking this tour with me.
+
+84
+00:05:06.284 --> 00:05:07.458
+I'm not a coder.
+
+85
+00:05:07.508 --> 00:05:12.125
+What I bring is years of sitting with people in hard moments,
+
+86
+00:05:12.175 --> 00:05:14.650
+and asking what they really need.
+
+87
+00:05:15.300 --> 00:05:19.141
+I start with people, I use AI as a thought partner,
+
+88
+00:05:19.191 --> 00:05:22.650
+and I test every step the way a learner would.
+
+89
+00:05:23.300 --> 00:05:25.845
+If you'd like to see more of that thinking,
+
+90
+00:05:25.895 --> 00:05:29.345
+the How I Build page and the case studies are open to you.
+
+91
+00:05:29.395 --> 00:05:33.750
+They show what I decided, why, and what I would do differently next time.
+
+92
+00:05:34.400 --> 00:05:38.303
+Everything here is free and private, and it always will be.
+
+93
+00:05:38.353 --> 00:05:42.324
+I hope you leave a little more confident than when you came.
+
+94
+00:05:42.374 --> 00:05:47.550
+And if something here sparks an idea for your team, I'd love to hear from you.
