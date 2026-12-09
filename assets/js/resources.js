@@ -41,7 +41,7 @@
     "wd": {
       kind: "book", title: "Who's Driving?",
       sub: "Coaching Conversations, Program Building, and Reproducible Tools for Career Practitioners",
-      img: "books/whos-driving.jpg", url: "https://www.amazon.com/dp/B0HSTV2FH5",
+      img: "books/whos-driving.jpg", url: "https://www.amazon.com/dp/B0HSSL1J16",
       blurb: "The companion to Can You Defend Every Word?, with coaching guides and student worksheets side by side for every appointment type. The fillable reproducibles are free in the AI Career Academy.",
       audience: "advisor"
     },
