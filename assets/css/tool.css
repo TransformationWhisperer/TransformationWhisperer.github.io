@@ -31,9 +31,9 @@
   .rail { position: static; }
   .rail ol { display: flex; overflow-x: auto; gap: 0.3rem; padding-bottom: 0.4rem; }
   .rail li { flex: none; }
-  .rail ol button { width: auto; }
-  .rail ol button span.lbl { display: none; }
-  .rail ol button[aria-current="step"] span.lbl { display: inline; }
+  .rail ol button { width: auto; position: relative; }
+  .rail ol button span.lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rail ol button[aria-current="step"] span.lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 }
 
 /* Stage */
