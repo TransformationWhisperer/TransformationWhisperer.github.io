@@ -301,7 +301,7 @@
     go: {
       "Your target list": [{ id: "firstsearch", why: "Researching employers is stage by stage in this free guide, including how to find roles that fit your goals." }],
       "Your introduction": [{ id: "plot", why: "Plot Twist teaches a present, past, future formula for tell me about yourself and helps you find the thread that ties your experiences together." }],
-      "Pack and prepare": [{ id: "cctp", why: "Show Up and Stand Out, one of six workbooks in this program, covers resumes, LinkedIn, interview stories, and your wellbeing during the search." }],
+      "Pack and prepare": [{ id: "cctp", why: "For women: Show Up and Stand Out, one of six workbooks in this series, covers resumes, LinkedIn, interview stories, and your wellbeing during the search." }],
       "Your fair plan": [
         { id: "cpr", why: "Fairs take energy. Job Search CPR is a care plan for the whole search." },
         { id: "gps", why: "Free prompts for researching employers and preparing conversations, with AI in the passenger seat." }

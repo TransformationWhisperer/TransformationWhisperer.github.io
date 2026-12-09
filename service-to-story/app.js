@@ -280,7 +280,7 @@
     go: {
       "Civilian language": [{ id: "plot", why: "Plot Twist helps anyone with a nonlinear path inventory transferable skills and turn them into a story that sounds like them." }],
       "Your story": [{ id: "gps", why: "Free prompts for researching roles and preparing your story, with AI in the passenger seat and you driving." }],
-      "Your plan": [{ id: "hggh", why: "A conversation over coffee about finding your next role at your own pace." }, { id: "cctp", why: "Reignite Your Career, one of six workbooks in this program, focuses on reinvention and charting a next chapter." }]
+      "Your plan": [{ id: "hggh", why: "A conversation over coffee about finding your next role at your own pace." }, { id: "ync", why: "A step by step launch kit that ends with a finished resume, cover letter, LinkedIn profile, and interview answers, with a self care plan built in." }]
     }
   });
 })();

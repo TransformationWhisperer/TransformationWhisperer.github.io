@@ -356,7 +356,7 @@
       { id: "cef", why: "Using AI? Check anything it gives you through five lenses, including authenticity and privacy, before it goes on your resume." }
     ],
     "Your application packet": [
-      { id: "cctp", why: "Show Up and Stand Out, one of the six workbooks in this program, covers resumes, LinkedIn, interview stories, and your wellbeing during the search." }
+      { id: "cctp", why: "For women: Show Up and Stand Out, one of the six workbooks in this series, covers resumes, LinkedIn, interview stories, and your wellbeing during the search." }
     ],
     "The queue": [
       { id: "cpr", why: "Waiting in a queue you cannot see is exhausting. Job Search CPR is a care plan for the search itself." },

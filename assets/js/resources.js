@@ -81,17 +81,17 @@
     },
     "detox": {
       kind: "free", title: "Job Search Detox", sub: "A Grounding Workbook to Rebuild Your Energy, Confidence & Strategy",
-      url: STORE, where: "Free Career Coaching Library",
+      url: "https://transformwithttw.com/store/ols/categories/the-free-career-coaching-library", where: "Free Career Coaching Library",
       blurb: "For the days the search has drained you. A gentle workbook to steady your energy before you send one more application."
     },
     "whole": {
       kind: "free", title: "Whole Again at Work", sub: "A Gentle Re-Entry to Career Confidence After Burnout & Betrayal",
-      url: STORE, where: "Free Career Coaching Library",
+      url: "https://transformwithttw.com/store/ols/categories/the-free-career-coaching-library", where: "Free Career Coaching Library",
       blurb: "For anyone returning to work after burnout or a harmful workplace. Rebuild trust in yourself at your own pace."
     },
     "empowered": {
       kind: "free", title: "The Empowered Resume, Cover Letter, and LinkedIn Profile", sub: "Strategic Guides for Women in Management",
-      url: STORE, where: "Free Career Coaching Library",
+      url: "https://transformwithttw.com/store/ols/categories/the-free-career-coaching-library", where: "Free Career Coaching Library",
       blurb: "A matching set of three free guides for women in management who are ready to tell their story with strategy and confidence."
     },
     "unveil": {
@@ -107,13 +107,18 @@
       blurb: "Built on Heal, Grow, and Get Hired, Job Search CPR, and Plot Twist. Work step by step, like having a coach beside you, and finish with a resume, cover letter, LinkedIn headline and About, interview answers, and a self care plan."
     },
     "cctp": {
-      kind: "program", title: "The Complete Career Transformation Program", sub: "Six workbooks, one online learning program",
-      url: STORE, where: "TTW Store",
-      blurb: "Workbooks including Show Up and Stand Out, Reignite Your Career, and Heal to Lead, with interactive lessons and a certificate of completion for each workbook."
+      kind: "program", title: "She Leads Whole", sub: "The complete career transformation series for women",
+      url: "https://transformwithttw.com/store/ols/categories/xn---empowered-career-healing--leadership-for-women-vf122c", where: "TTW Store, She Leads Whole",
+      blurb: "Six workbooks, including Show Up and Stand Out, Reignite Your Career, and Heal to Lead, each paired with its own interactive online course and a certificate of completion. Finish the series for the Certified Career Transformation Professional certificate of completion."
+    },
+    "bst": {
+      kind: "program", title: "Both Sides of the Table", sub: "A trauma informed recruiting program",
+      url: "https://transformwithttw.com/store/ols/categories/team-training-and-certificates", where: "TTW Store, Team Training and Self Paced Programs",
+      blurb: "Sit in the candidate's chair, rewrite real hiring messages, check interview questions, and build the business case for humane hiring. Available as a department edition and an individual edition."
     },
     "srt": {
       kind: "program", title: "Summer Road Trip", sub: "Professional development for career practitioner teams",
-      url: STORE, where: "TTW Store, Team Training",
+      url: "https://transformwithttw.com/store/ols/categories/team-training-and-certificates", where: "TTW Store, Team Training",
       blurb: "A semester long department kit built on Can You Defend Every Word? and Who's Driving?, earning the Ethical AI Career Practitioner Certificate of completion."
     },
     "consult": {

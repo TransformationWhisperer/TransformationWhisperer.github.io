@@ -272,7 +272,7 @@
       "Workplace language": [{ id: "plot", why: "Plot Twist is built for nonlinear paths and gaps: find the golden thread, inventory your transferable skills, and tell your story with confidence." }],
       "The gap, on your terms": [
         { id: "whole", why: "Free, gentle, and built for anyone returning to work after burnout or a hard season." },
-        { id: "cctp", why: "Reignite Your Career, one of the six workbooks in this program, focuses on reinvention and reentry." }
+        { id: "ync", why: "A step by step launch kit for your return, ending with finished materials and a self care plan built in." }
       ],
       "Your plan": [
         { id: "hggh", why: "Healing and job searching, together, at your own pace." },
