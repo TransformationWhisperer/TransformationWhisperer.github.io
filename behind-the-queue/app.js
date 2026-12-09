@@ -480,7 +480,7 @@
     var html = '<p class="lede">Before anyone reads your resume, many applications ask screening questions. Employers decide which answers move forward. These are often called knockout questions.</p>' +
       '<div class="note watch"><strong>Answer as yourself, honestly.</strong><p>This is practice. Choose the answer that is true for you. You will see how each answer would be handled.</p></div>' + qs +
       '<div id="ko-summary" aria-live="polite"></div>' +
-      chair("<p>Knockout questions are where I watched strong candidates disappear, and usually not because they were unqualified. They rushed, missed the word OR, or answered no to customer service experience after waiting tables for three years. Slow down here.</p><p>And never stretch the truth. An honest no protects you from a job that will not fit your life.</p>");
+      chair("<p>Knockout questions are where I watched strong candidates disappear, and usually not because they were unqualified. They rushed, missed the word OR, or answered no to customer service experience after waiting tables for three years. Slow down here.</p><p>And never stretch the truth. An honest no protects you from a job that will not fit your life.</p><p>One more thing from my side of the table. When I saw a high number of candidates screened out by one question, I treated it as a red flag about my own process, not about them. I would go through my own system as a fake candidate to find what was confusing. If a question here confuses you, that tells you something about the question, not about you.</p>");
     return stepShell(i, "Screening questions", html);
   }
   function updateKnock() {

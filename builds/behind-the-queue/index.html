@@ -53,17 +53,32 @@
       <div><b>The tool</b><span>A 15 step, browser based simulation of an applicant tracking system and a recruiter's review.</span></div>
       <div><b>The learners</b><span>Early career adult job seekers, and the career advisors who use it with them.</span></div>
       <div><b>The standard</b><span>Nothing stored or sent. WCAG 2.1 AA as the floor. Every claim sourced or labeled as practice.</span></div>
-      <div><b>The method</b><span>Backward design, twenty years of recruiting and coaching practice, and current research.</span></div>
+      <div><b>The method</b><span>Handwritten pain points, an AI thought partner, backward design, current research, and feedback from the people it serves.</span></div>
       <div><b>The format</b><span>Free, no accounts, works on a phone, and usable in an appointment, a workshop, or alone.</span></div>
       <div><b>Status</b><span>Launched December 2026. A pilot with students and advisors comes next.</span></div>
     </div>
 
-    <h2><span class="num">01</span> The problem</h2>
-    <p>Students arrive in career appointments already afraid of the applicant tracking system. Many have heard that a robot rejects most resumes before a person ever sees them. That fear sends them toward keyword stuffing, hidden text, and expensive templates, while the things that actually cost them interviews go unnoticed: a misread screening question, a file named "resume final v2," a two column design that scrambles in the parser, a cover letter that never names the employer, and bullet points that sound like everyone else's.</p>
-    <p>I have read applications from the other side of the table for years, and I still volunteer as a recruiter. I wanted a tool that let a job seeker sit in that chair for twenty minutes and leave with the mystery gone and the next step clear.</p>
-    <p class="pull">The goal was never to beat the system. It was to understand it well enough to stop being afraid of it.</p>
+    <h2><span class="num">01</span> Why I built it</h2>
+    <p>Behind the Queue is a love story for job seekers. I wanted to clear up the myths about applicant tracking systems, and the promises of a bulletproof, ATS proof resume. There are no guarantees like that, and job seekers deserve to hear it plainly.</p>
+    <p>I also know how people learn. When someone sits through a lecture on a complicated process, they leave with bits and pieces. I learn by doing, and most of the people I coach do too. So instead of another guide, I built a simulated ATS that gives job seekers a glance behind the HR curtain, paired with current research.</p>
+    <p>The design started in the recruiter's chair. Poorly worded knockout questions confused qualified candidates. When I saw a high number of people screened out, I treated it as a red flag that my job description or my knockout questions were unclear, not that the candidates were. I would go through my own system as a fake candidate to experience every prompt, time how long it took to apply, and note where the red flags were. Then I asked the candidates I onboarded what was easy to understand about our process and what was frustrating or confusing. When I redesigned something, I traded colleagues a coffee to try it fresh and tell me whether it was clearer, because we cannot always judge our own work accurately.</p>
+    <p>Recruiters move quickly. In the Ladders eye tracking study, recruiters spent an average of 7.4 seconds on an initial resume screen (O'Donnell, 2018). In my experience, an overwhelmed job seeker has only a few seconds and a few clicks they are willing to spend, too. When the process is confusing, people self select away without ever finishing the application.</p>
+    <p class="pull">A portfolio asks you to take my word for it. A free tool you can use, with no email and no payment, is the evidence. My goal is for people to leave better than they came.</p>
 
-    <h2><span class="num">02</span> Starting from the end</h2>
+    <h2><span class="num">02</span> How I build with AI</h2>
+    <p>I do not have a coding background, and I do not pretend to. What I bring is twenty years of recruiting, coaching, and program design, and a process I can show you.</p>
+    <ol>
+      <li><strong>It starts on paper.</strong> I handwrote the pain points I had seen and experienced with candidates, then asked: if I were a candidate trying to understand AI and applicant tracking systems, what would I actually find useful?</li>
+      <li><strong>I think out loud with AI.</strong> Typing can slow me down, so I talk. I brought my notes and research to Claude and asked for a SWOT analysis of the idea: where the gaps were, where it was vulnerable, and where it might not click for a job seeker.</li>
+      <li><strong>We outline together, with a lot of pushback.</strong> AI cannot see into my brain or understand my experience. Some rounds happen in a Word document, writing out my opinions and sketching what the build should be, before I go back to refine it.</li>
+      <li><strong>I test as the learner.</strong> At every step I ask what questions a job seeker would have, and where they would feel confused or overwhelmed, then I simplify until it works.</li>
+      <li><strong>I check it against research.</strong> Claims carry citations and a review date. My recruiting lessons are labeled as practice.</li>
+      <li><strong>I ask the people it is for.</strong> In every build, I gather feedback from the person I am building it for, because they know the population better than I do. I tell them how AI was used, what it can and cannot do, and ask for edits before anything goes live.</li>
+    </ol>
+    <p><strong>AI architects. It does not live in the build.</strong> I use AI to help construct and organize a tool, and I am cautious about putting AI inside the tool itself. Participants' information stays confidential, and for some of the populations I serve that is a requirement. People also deserve to keep their authenticity. That is why Behind the Queue reads files inside the browser, stores nothing, and offers an AI prompt the learner can take to their own approved tool, rather than running AI on their resume. You will see this choice across my work with higher education, youth, and other populations who deserve their privacy.</p>
+    <p>The revision rounds take a while. I am picky, and I disclose how AI was used in everything I build.</p>
+
+    <h2><span class="num">03</span> Starting from the end</h2>
     <p>I designed backward from what a learner should be able to do when they finish, then built the evidence for each outcome into a step of the simulation.</p>
     <table>
       <thead><tr><th scope="col">The learner can</th><th scope="col">Where they practice it</th></tr></thead>
@@ -79,7 +94,7 @@
       </tbody>
     </table>
 
-    <h2><span class="num">03</span> Seven design decisions</h2>
+    <h2><span class="num">04</span> Seven design decisions</h2>
     <ol>
       <li><strong>A simulation, labeled as one.</strong> Every employer, posting, and applicant is fictional, and the page says so. Real systems are configured differently by every employer, and the tool never pretends to predict an outcome.</li>
       <li><strong>Transparent scoring.</strong> The score shows its weights and explains itself, so the conversation stays on learning rather than on a number.</li>
@@ -90,13 +105,13 @@
       <li><strong>Built for advisors, too.</strong> A sample resume, a sample cover letter, and four sample postings let an advisor demonstrate the whole tool without anyone sharing personal documents in front of peers.</li>
     </ol>
 
-    <h2><span class="num">04</span> Where research changed my thinking</h2>
+    <h2><span class="num">05</span> Where research changed my thinking</h2>
     <p>I went in with strong recruiter instincts and came out with sharper, more honest ones.</p>
     <p><strong>Automated filters.</strong> The popular claim that most resumes are rejected automatically does not hold up. But a Harvard Business School and Accenture study of 8,720 workers and 2,275 executives found that the requirements and filters employers configure do keep many qualified people from being seen (Fuller et al., 2021). So the tool teaches both truths: few systems reject on their own, and the screening rules employers set up matter a great deal.</p>
     <p><strong>AI and writing.</strong> I expected to warn learners away from AI. A field experiment with nearly half a million jobseekers found that writing assistance that fixed errors and improved clarity raised the chance of being hired by about 8 percent (Wiles et al., 2025). That help clarified people's own words. So the sameness step now draws a clear line: AI that helps you say your own thing clearly can help you, and AI that writes a version of you that sounds like everyone else is the risk.</p>
     <p><strong>Timing.</strong> My recommendation to apply within about 72 to 96 hours came from practice. An analysis of nearly 80 million applications found that 56 percent arrive within the first 96 hours of a posting (Restrepo-Echavarría &amp; Samaniego de la Parra, 2017). The data supports the volume pattern, and the tool keeps the window framed as my recommendation rather than a rule.</p>
 
-    <h2><span class="num">05</span> Accessibility, and still learning</h2>
+    <h2><span class="num">06</span> Accessibility, and still learning</h2>
     <p>I am still learning accessibility myself, and over 2026 it became a part of every build I do. For this tool, that meant:</p>
     <ol>
       <li>Semantic headings, labeled form fields, visible focus, and full keyboard navigation.</li>
@@ -107,23 +122,24 @@
     </ol>
     <p>Automated checks are a floor, not a finish line. Testing with people who use screen readers and other assistive technology is part of the pilot.</p>
 
-    <h2><span class="num">06</span> What I will test next</h2>
+    <h2><span class="num">07</span> What I will test next</h2>
     <ol>
       <li><strong>A pilot with students and advisors.</strong> Where do people get stuck, what surprises them, and what do they change in their materials afterward?</li>
       <li><strong>Confidence before and after.</strong> A short, voluntary reflection on how confident learners feel about the application process.</li>
       <li><strong>Advisor use.</strong> How advisors fold the tool into appointments and workshops, and what they need that it does not yet offer.</li>
       <li><strong>A research review every term.</strong> Hiring technology changes quickly, and the myths deserve fresh evidence.</li>
     </ol>
-    <p class="btn-row" style="margin-top:1.5rem"><a class="btn btn-gold" href="../../behind-the-queue/">Try Behind the Queue</a><a class="btn btn-outline" href="../">See all builds</a></p>
+    <p class="btn-row" style="margin-top:1.5rem"><a class="btn btn-gold" href="../../behind-the-queue/">Try Behind the Queue</a><a class="btn btn-outline" href="../../walk-your-own-queue/">For employers: walk your own queue</a><a class="btn btn-outline" href="../">See all builds</a></p>
 
-    <h2><span class="num">07</span> References</h2>
+    <h2><span class="num">08</span> References</h2>
     <ul class="refs">
       <li>Fuller, J. B., Raman, M., Sage-Gavin, E., &amp; Hines, K. (2021). <i>Hidden workers: Untapped talent.</i> Harvard Business School Project on Managing the Future of Work and Accenture. <a href="https://pw.hks.harvard.edu/post/hidden-workers-untapped-talent">https://pw.hks.harvard.edu/post/hidden-workers-untapped-talent</a></li>
+      <li>O'Donnell, R. (2018, November 8). <i>Eye tracking study shows recruiters look at resumes for 7 seconds.</i> HR Dive. <a href="https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/">https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/</a></li>
       <li>Restrepo-Echavarría, P., &amp; Samaniego de la Parra, B. (2017, November 13). How quickly do people apply for jobs? <i>On the Economy.</i> Federal Reserve Bank of St. Louis. <a href="https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs">https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs</a></li>
       <li>Wiles, E., Munyikwa, Z. T., &amp; Horton, J. J. (2025). Algorithmic writing assistance on jobseekers' resumes increases hires. <i>Management Science, 71</i>(12), 10144–10164. <a href="https://doi.org/10.1287/mnsc.2024.04528">https://doi.org/10.1287/mnsc.2024.04528</a></li>
       <li>World Wide Web Consortium. (2018). <i>Web content accessibility guidelines (WCAG) 2.1.</i> <a href="https://www.w3.org/TR/WCAG21/">https://www.w3.org/TR/WCAG21/</a></li>
     </ul>
-    <p style="font-size:0.92rem;color:var(--gray)">The full source list for the tool, including the Ladders eye tracking study and the research on photos and hiring, is in the <a href="../../behind-the-queue/#advisor-guide">advisor guide</a>.</p>
+    <p style="font-size:0.92rem;color:var(--gray)">The full source list for the tool, including the research on photos and hiring, is in the <a href="../../behind-the-queue/#advisor-guide">advisor guide</a>.</p>
   </article></div></section>
 </main>
 
