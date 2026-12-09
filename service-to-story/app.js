@@ -224,6 +224,7 @@
           field("p-now", "Present: where you are now", S.pitch.now, { area: true, rows: 70, hint: "Example: I'm transitioning out of eight years of service and finishing a certificate in project management." }) +
           field("p-past", "Past: what you bring", S.pitch.past, { area: true, rows: 70, hint: "Example: I led a 12 person maintenance team and kept a 30 vehicle fleet running and ready." }) +
           field("p-next", "Future: what you are looking for, and why", S.pitch.next, { area: true, rows: 70, hint: "Example: I'm looking for an operations role where I can keep building teams that run well." }) +
+          note("", "Your strongest examples count", "Some of your best examples of teamwork and leadership may come from high pressure or combat settings. You do not have to hide them. Lead with what the example shows: trust, communication, a shared plan, and the result. Share only what you are comfortable sharing, and leave out anything sensitive.") +
           '<h3>Read it back</h3><div class="note" id="p-prev"></div>' + W.timerBlock("pitch", 45) +
           note("good", "You set the boundaries", "You decide what to share about your service. If a question feels too personal, it is okay to say, \"I'd rather focus on what I bring to this role,\" and steer back to your skills.");
       },
