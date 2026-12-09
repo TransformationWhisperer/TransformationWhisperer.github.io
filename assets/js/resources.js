@@ -103,7 +103,7 @@
     /* ---------- Programs in the TTW store ---------- */
     "ync": {
       kind: "program", title: "Your Next Chapter", sub: "A self paced job seeker launch kit",
-      url: STORE, where: "TTW Store, Self Paced Programs",
+      url: "https://transformwithttw.com/store/ols/categories/self-paced-programs", where: "TTW Store, Self Paced Programs",
       blurb: "Built on Heal, Grow, and Get Hired, Job Search CPR, and Plot Twist. Work step by step, like having a coach beside you, and finish with a resume, cover letter, LinkedIn headline and About, interview answers, and a self care plan."
     },
     "cctp": {
