@@ -158,6 +158,7 @@
           field("i-now", "Present: who you are right now", S.intro.now, { area: true, rows: 70, hint: "Example: Hi, I'm Jordan. I'm a senior studying communication." }) +
           field("i-past", "Past: one experience or skill that fits", S.intro.past, { area: true, rows: 70, hint: "Example: Last year I ran social media for our campus recreation center and grew our audience by about 70 percent." }) +
           field("i-next", "Future: what you are looking for, and why them", S.intro.next, { area: true, rows: 70, hint: "Example: I'm looking for a marketing role where I can keep building content, and I noticed your team runs community events." }) +
+          note("", "Lead with what you can do", "Employers at community job fairs say the same thing: start with what you can do and how you have done it. Name the value of your work, not only the duties. Instead of \"I ran the packaging line,\" try \"I kept the packaging line running and trained new team members.\" Needs like your schedule or an accommodation are valid, and they are usually easier to discuss once an employer knows what you bring.") +
           '<h3>Read it back</h3><div class="note" id="intro-preview"></div>' + W.timerBlock("intro", 30) +
           chair("<p>Your introduction is not a performance. I am not grading your delivery. I am listening for one real thing I can ask you about. Give me that, then ask me a question.</p>");
       },
@@ -232,7 +233,7 @@
             '<div class="prompt-box" id="li-' + k + '" tabindex="0" role="region" aria-label="LinkedIn note for ' + esc(c.company) + '" style="margin-top:0.4rem"></div>' +
             '<div id="ty-check-' + k + '"></div></fieldset>';
         }).join("");
-        return '<p class="lede">Follow up within a day or two while you are fresh in their mind. A short note that mentions something specific you discussed is rare, and rare is memorable.</p>' + cards +
+        return '<p class="lede">Aim to follow up within 24 hours, while you are still fresh in their mind. A short note that mentions something specific you discussed is rare, and rare is memorable.</p>' + cards +
           chair("<p>After a fair, I might have talked with a hundred people. The thank you notes that mentioned something we actually discussed are the ones I forwarded to the hiring manager.</p><p>Keep it short. Make it specific. Send it.</p>");
       },
       bind: function (S) {
